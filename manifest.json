@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "keyboard-trap-finder",
+  "version": "0.1.0",
+  "description": "Simulates keyboard tabbing to find keyboard traps, lost focus, unreachable controls, and focus order issues (WCAG 2.1.2, 2.4.3, 2.4.7).",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Keyboard Trap Finder"
+  },
+  "devtools_page": "devtools/devtools.html"
+}
