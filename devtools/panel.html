@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Keyboard Traps</title>
+    <style>
+      body { font: 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; color: #1f2328; }
+      header { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #f6f8fa; border-bottom: 1px solid #d0d7de; }
+      h1 { font-size: 14px; margin: 0; }
+      button { cursor: pointer; border-radius: 5px; border: 1px solid #d0d7de; background: #fff; padding: 4px 8px; font: inherit; }
+      button.primary { background: #1f6feb; border-color: #1f6feb; color: white; font-weight: 600; }
+      #summary { padding: 8px 14px; border-bottom: 1px solid #e5e7eb; font-size: 12px; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #eee; vertical-align: top; }
+      th { background: #fafbfc; font-weight: 600; position: sticky; top: 0; }
+      .selector { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11px; word-break: break-all; }
+      .badge { border-radius: 4px; padding: 1px 5px; font-size: 10px; font-weight: 600; text-transform: uppercase; }
+      .critical { background: #fee2e2; color: #991b1b; }
+      .serious { background: #ffedd5; color: #9a3412; }
+      .moderate { background: #fef3c7; color: #92400e; }
+      .empty { padding: 16px; color: #6b7280; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Keyboard Trap Finder</h1>
+      <button id="analyze" class="primary" type="button">Analizar</button>
+    </header>
+    <div id="summary" class="empty">Pulsa «Analizar» para simular el recorrido de Tabulación en la página inspeccionada.</div>
+    <table id="table" hidden>
+      <thead>
+        <tr>
+          <th>Severidad</th>
+          <th>Categoría</th>
+          <th>Criterio WCAG</th>
+          <th>Selector</th>
+          <th>Detalle</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <script src="panel.js"></script>
+  </body>
+</html>

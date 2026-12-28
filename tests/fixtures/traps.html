@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>KTF Lab Fixture — Known Keyboard Traps</title>
+    <style>
+      body { font: 14px/1.5 system-ui, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 16px; }
+      section { border: 1px solid #ddd; border-radius: 8px; padding: 14px; margin-bottom: 16px; }
+      .no-outline { outline: none !important; box-shadow: none !important; }
+      .trap-zone { background: #fff1f2; border-color: #fda4af; }
+    </style>
+  </head>
+  <body>
+    <h1>Keyboard Trap Finder — Lab Fixture</h1>
+    <p>Deliberately broken page used by unit/integration tests and manual verification.</p>
+
+    <section id="normal-controls">
+      <button id="btn-start">1. Start button</button>
+      <a id="link-docs" href="#normal-controls">2. Documentation link</a>
+      <input id="input-name" type="text" aria-label="Name" placeholder="3. Your name" />
+    </section>
+
+    <section id="lost-focus-section">
+      <h2>Lost focus</h2>
+      <button id="blur-on-focus">Focus me to lose focus (onblur)</button>
+      <button id="btn-after-blur">Should be reached after blur button</button>
+    </section>
+
+    <section class="trap-zone" id="trap-zone">
+      <h2>Keyboard trap</h2>
+      <p>Pressing Tab inside these two buttons is trapped (keydown preventDefault + refocus cycle).</p>
+      <button id="trap-btn-a">Trap button A</button>
+      <button id="trap-btn-b">Trap button B</button>
+    </section>
+
+    <section id="unreachable-section">
+      <h2>Unreachable by Tab</h2>
+      <button id="unreachable-btn" tabindex="-1">Button with tabindex=-1 (clickable only)</button>
+      <input id="hidden-input" type="text" value="hidden" hidden aria-label="Hidden input" />
+    </section>
+
+    <section id="order-section">
+      <h2>Focus order jumps</h2>
+      <button id="order-first" tabindex="5" style="position:relative; top:80px;">Positive tabindex=5 (rendered lower)</button>
+      <button id="order-second">Natural order button B</button>
+      <button id="order-third">Natural order button C</button>
+    </section>
+
+    <section id="focus-indicator-section">
+      <h2>Missing focus indicator</h2>
+      <button id="no-outline-btn" class="no-outline">Button with outline:none and no shadow</button>
+    </section>
+
+    <script>
+      // Deliberate trap: intercept Tab inside #trap-zone and cycle between the two buttons.
+      const trapZone = document.getElementById('trap-zone');
+      const trapBtns = [document.getElementById('trap-btn-a'), document.getElementById('trap-btn-b')];
+      trapZone.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Tab') {
+          ev.preventDefault();
+          const idx = trapBtns.indexOf(document.activeElement);
+          const next = (idx + 1) % trapBtns.length;
+          trapBtns[next].focus();
+        }
+      });
+
+      // Lost focus: blurs itself immediately on focus.
+      const blurBtn = document.getElementById('blur-on-focus');
+      blurBtn.addEventListener('focus', () => {
+        blurBtn.blur();
+      });
+    </script>
+  </body>
+</html>
